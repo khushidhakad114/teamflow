@@ -72,7 +72,7 @@ function AiAssistantContent() {
           }
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [initialProjectId]);
 
   async function handleGenerateTasks(e) {
@@ -194,16 +194,14 @@ function AiAssistantContent() {
       subtitle="Turn rough ideas into team-ready tasks or generate project status summaries"
       actions={
         <span
-          className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${
-            aiConfigured
-              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-              : "border-amber-200 bg-amber-50 text-amber-800"
-          }`}
+          className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${aiConfigured
+            ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+            : "border-amber-200 bg-amber-50 text-amber-800"
+            }`}
         >
           <span
-            className={`h-1.5 w-1.5 rounded-full ${
-              aiConfigured ? "bg-emerald-500" : "bg-amber-500"
-            }`}
+            className={`h-1.5 w-1.5 rounded-full ${aiConfigured ? "bg-emerald-500" : "bg-amber-500"
+              }`}
           />
           {aiConfigured ? "Connected" : "API Key Needed"}
         </span>
@@ -232,11 +230,10 @@ function AiAssistantContent() {
             <button
               type="button"
               onClick={() => setTab("generator")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition ${
-                tab === "generator"
-                  ? "bg-white text-zinc-900 shadow-2xs"
-                  : "text-zinc-500 hover:text-zinc-900"
-              }`}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition ${tab === "generator"
+                ? "bg-white text-zinc-900 shadow-2xs"
+                : "text-zinc-500 hover:text-zinc-900"
+                }`}
             >
               <Wand2 className="h-3.5 w-3.5" />
               Task Generator
@@ -244,11 +241,10 @@ function AiAssistantContent() {
             <button
               type="button"
               onClick={() => setTab("summary")}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition ${
-                tab === "summary"
-                  ? "bg-white text-zinc-900 shadow-2xs"
-                  : "text-zinc-500 hover:text-zinc-900"
-              }`}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition ${tab === "summary"
+                ? "bg-white text-zinc-900 shadow-2xs"
+                : "text-zinc-500 hover:text-zinc-900"
+                }`}
             >
               <FileText className="h-3.5 w-3.5" />
               Project Summary
@@ -332,11 +328,10 @@ function AiAssistantContent() {
                       key={opt.count}
                       type="button"
                       onClick={() => setTaskCount(opt.count)}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
-                        taskCount === opt.count
-                          ? "border-zinc-900 bg-zinc-900 text-white"
-                          : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
-                      }`}
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${taskCount === opt.count
+                        ? "border-zinc-900 bg-zinc-900 text-white"
+                        : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
+                        }`}
                     >
                       {opt.label}
                     </button>
@@ -418,9 +413,8 @@ function AiAssistantContent() {
                       <ListPlus className="h-3.5 w-3.5" />
                       {savingTasks
                         ? "Saving..."
-                        : `Save (${
-                            generatedTasks.filter((t) => t.selected).length
-                          })`}
+                        : `Save (${generatedTasks.filter((t) => t.selected).length
+                        })`}
                     </button>
                   </div>
                 )}
@@ -442,11 +436,10 @@ function AiAssistantContent() {
                   {generatedTasks.map((t, index) => (
                     <div
                       key={t.id}
-                      className={`rounded-lg border p-3.5 transition ${
-                        t.selected
-                          ? "border-zinc-300 bg-[#FBFBFA]"
-                          : "border-zinc-200 bg-white opacity-55"
-                      }`}
+                      className={`rounded-lg border p-3.5 transition ${t.selected
+                        ? "border-zinc-300 bg-[#FBFBFA]"
+                        : "border-zinc-200 bg-white opacity-55"
+                        }`}
                     >
                       <div className="flex items-start gap-3">
                         <input
@@ -600,9 +593,8 @@ function AiAssistantContent() {
                         {m.label}
                       </p>
                       <p
-                        className={`mt-1 font-mono text-xl font-semibold ${
-                          m.danger ? "text-rose-600" : "text-zinc-950"
-                        }`}
+                        className={`mt-1 font-mono text-xl font-semibold ${m.danger ? "text-rose-600" : "text-zinc-950"
+                          }`}
                       >
                         {m.val}
                       </p>

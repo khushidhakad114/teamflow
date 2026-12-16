@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { connectDB } from "@/lib/mongodb";
-import { setSessionCookie, signSessionToken } from "@/lib/auth";
+import { setSessionCookie, createSession } from "@/lib/auth";
 import User from "@/models/User";
 import Workspace from "@/models/Workspace";
 import WorkspaceMember from "@/models/WorkspaceMember";
@@ -97,10 +97,7 @@ export async function POST(request) {
         : workspace._id;
     await user.save();
 
-    const token = await signSessionToken({
-      userId: String(user._id),
-      email: user.email,
-    });
+    const token = await createSession(user._id);
 
     const response = NextResponse.json(
       {

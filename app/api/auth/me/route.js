@@ -1,14 +1,17 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { connectDB } from "@/lib/mongodb";
-import { requireAuth, setSessionCookie, signSessionToken } from "@/lib/auth";
+import { clearSessionCookie, requireAuth } from "@/lib/auth";
 import { isValidObjectId } from "@/lib/serialize";
 import User from "@/models/User";
 import WorkspaceMember from "@/models/WorkspaceMember";
 
 export async function GET() {
   const auth = await requireAuth();
-  if (auth.error) return auth.error;
+  if (auth.error) {
+    clearSessionCookie(auth.error);
+    return auth.error;
+  }
 
   return NextResponse.json({
     user: auth.user,
@@ -102,12 +105,7 @@ export async function PATCH(request) {
       }
     );
 
-    const token = await signSessionToken({
-      userId: String(user._id),
-      email: user.email,
-    });
-
-    const response = NextResponse.json({
+    return NextResponse.json({
       user: {
         _id: user._id,
         name: user.name,
@@ -117,8 +115,6 @@ export async function PATCH(request) {
         activeWorkspaceId: user.activeWorkspaceId,
       },
     });
-    setSessionCookie(response, token);
-    return response;
   } catch (error) {
     console.error("Update profile error:", error);
     return NextResponse.json(

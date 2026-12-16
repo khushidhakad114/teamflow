@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TeamFlow — Smart Project & Task Management Platform
 
-## Getting Started
+TeamFlow is a full-stack project and team task management SaaS built with **Next.js (App Router)**, **JavaScript**, **React**, **Tailwind CSS**, **MongoDB (Mongoose)**, and **Google Gemini AI**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- **Authentication & Workspaces**: Signup, login, logout, HTTP-only JWT cookie sessions, profile & password management, and multi-workspace switching with strict workspace-level access control.
+- **Dashboard**: Live metrics for total projects, total tasks, completed tasks, pending tasks, overdue tasks, interactive project progress & task distribution charts, upcoming deadlines, and recent activity feed.
+- **Project Management**: Create, edit, and delete projects with descriptions, deadlines, status (`Active`, `On Hold`, `Completed`), color badges, team member assignments, and automatic progress calculation.
+- **Task Management**: Full CRUD with title, description, assignee, priority (`Low`, `Medium`, `High`), status (`To Do`, `In Progress`, `Completed`), due date, search, and filters (`Assigned to Me` vs `All Workspace Tasks`).
+- **Interactive Kanban Board**: Three-column drag-and-drop board (`To Do`, `In Progress`, `Completed`) that persists status changes to MongoDB immediately.
+- **Gemini AI Assistant**:
+  - **Task Generator**: Enter a project description to generate 5–10 structured tasks, review/edit/select them, and save directly into a project.
+  - **Project Summary**: Analyze existing project tasks to summarize completed/pending work, flag overdue tasks, and suggest next actions.
+  - Handles a missing `GEMINI_API_KEY` gracefully with setup guidance instead of crashing.
+- **Activity Tracking**: Automatically logs project creation, task additions, assignments, completions, deadline updates, and workspace member additions in MongoDB.
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js (App Router, JavaScript only — no TypeScript)
+- **UI**: React, Tailwind CSS, Lucide React icons
+- **Database**: MongoDB with Mongoose
+- **Authentication**: `bcryptjs` password hashing + `jose` JWT HTTP-only session cookies
+- **AI**: Google Gemini API (`gemini-2.5-flash`)
+
+---
+
+## Setup Instructions
+
+### 1. Prerequisites
+
+- **Node.js** 18+ (tested on Node 22)
+- **MongoDB** running locally (`mongodb://127.0.0.1:27017`) or a MongoDB Atlas connection string
+
+### 2. Environment Variables
+
+Copy `.env.example` to `.env.local` (already pre-created for local dev) and configure:
+
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/teamflow
+JWT_SECRET=replace-with-a-strong-random-secret
+GEMINI_API_KEY=your-google-gemini-api-key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Required | Description |
+| --- | --- | --- |
+| `MONGODB_URI` | Yes | MongoDB connection string (defaults to `mongodb://127.0.0.1:27017/teamflow`) |
+| `JWT_SECRET` | Yes | Secret key used to sign session JWT cookies |
+| `GEMINI_API_KEY` | Optional | Google Gemini API key from Google AI Studio. If omitted, the rest of the app works normally and the AI page shows a setup banner. |
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 3. Install & Run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Route | Page |
+| --- | --- |
+| `/` | Landing Page |
+| `/login` | Login |
+| `/signup` | Signup |
+| `/dashboard` | Dashboard |
+| `/projects` | All Projects |
+| `/projects/[id]` | Project Details |
+| `/kanban` | Kanban Board |
+| `/tasks` | My Tasks |
+| `/ai` | AI Assistant |
+| `/settings` | Profile & Settings |

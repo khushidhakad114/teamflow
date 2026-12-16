@@ -30,8 +30,11 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files (ignore all sensitive env files; allow blank .env.example template)
+.env
+.env.*
+!.env.example
+*.local
 
 # vercel
 .vercel
